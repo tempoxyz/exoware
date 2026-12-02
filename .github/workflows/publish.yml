@@ -27,36 +27,6 @@ jobs:
         github_token: ${{ github.token }}
     - name: Publish proto
       run: buf push
-    - name: Publish exoware-sdk
-      run: cargo publish --manifest-path sdk/rs/Cargo.toml
-      continue-on-error: true
-      env:
-        CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-    - name: Publish exoware-server
-      run: cargo publish --manifest-path server/Cargo.toml
-      continue-on-error: true
-      env:
-        CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-    - name: Publish exoware-simulator
-      run: cargo publish --manifest-path examples/simulator/Cargo.toml
-      continue-on-error: true
-      env:
-        CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-    - name: Publish exoware-qmdb
-      run: cargo publish --manifest-path qmdb/rs/Cargo.toml
-      continue-on-error: true
-      env:
-        CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-    - name: Publish exoware-simplex
-      run: cargo publish --manifest-path simplex/rs/Cargo.toml
-      continue-on-error: true
-      env:
-        CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-    - name: Publish exoware-sql
-      run: cargo publish --manifest-path sql/rs/Cargo.toml
-      continue-on-error: true
-      env:
-        CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
     - name: Install wasm32 target
       run: rustup target add wasm32-unknown-unknown
     - name: Install wasm-pack + wasm-bindgen-cli
@@ -100,3 +70,67 @@ jobs:
         cd sql/ts
         npm publish --access public --ignore-scripts
       continue-on-error: true
+
+  verify-crates:
+    name: Verify crates
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write # secure-runner only: crates.io trusts only the crates-io environment.
+    steps:
+      - name: Secure runner
+        uses: tempoxyz/gh-actions/actions/secure-runner@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check disk space and configure swap
+        uses: ./.github/actions/disk
+      - name: Install Rust
+        uses: tempoxyz/gh-actions/vendor/dtolnay/rust-toolchain@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
+        with:
+          toolchain: 1.100.1
+      - name: Dry-run cargo publish
+        uses: tempoxyz/gh-actions/actions/cargo-publish@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
+        with:
+          packages: >-
+            exoware-sdk
+            exoware-server
+            exoware-simulator
+            exoware-qmdb
+            exoware-simplex
+            exoware-sql
+          dry-run: true
+
+  publish-crates:
+    name: Publish crates
+    needs: verify-crates
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Secure runner
+        uses: tempoxyz/gh-actions/actions/secure-runner@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        uses: tempoxyz/gh-actions/vendor/dtolnay/rust-toolchain@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
+        with:
+          toolchain: 1.100.1
+      - name: Publish crates to crates.io
+        uses: tempoxyz/gh-actions/actions/cargo-publish@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
+        with:
+          packages: >-
+            exoware-sdk
+            exoware-server
+            exoware-simulator
+            exoware-qmdb
+            exoware-simplex
+            exoware-sql
+          verify: false
