@@ -425,7 +425,7 @@ where
         tip: Location<F>,
     ) -> Result<CurrentTip<F, H::Digest>, QmdbError> {
         current::current_tip::<F, H, N>(session, &self.read_cache, tip, |bytes| {
-            match decode_operation::<F, K, E>(&self.op_cfg, tip, bytes)? {
+            match decode_operation::<F, K, V, E>(&self.op_cfg, tip, bytes)? {
                 unordered::Operation::Commit(_, floor) => Ok(floor),
                 _ => Err(QmdbError::CorruptData(format!(
                     "expected Commit at tip {tip}"

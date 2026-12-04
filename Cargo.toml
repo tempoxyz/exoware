@@ -46,20 +46,20 @@ axum = "0.8.1"
 base64 = "0.22.1"
 hex = "0.4"
 regex = "1"
-commonware-codec = "2026.11.0"
-commonware-coding = "2026.11.0"
-commonware-actor = "2026.11.0"
-commonware-allocator = "2026.11.0"
-commonware-consensus = "2026.11.0"
-commonware-cryptography = "2026.11.0"
-commonware-glue = "2026.11.0"
-commonware-macros = "2026.11.0"
-commonware-math = "2026.11.0"
-commonware-parallel = "2026.11.0"
-commonware-resolver = "2026.11.0"
-commonware-runtime = "2026.11.0"
-commonware-storage = "2026.11.0"
-commonware-utils = "2026.11.0"
+commonware-codec = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-coding = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-actor = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-allocator = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-consensus = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-cryptography = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-glue = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-macros = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-math = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-parallel = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-resolver = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-runtime = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-storage = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
+commonware-utils = { git = "https://github.com/commonwarexyz/monorepo", rev = "206f8d23ee51caf238be0bae19677aa303a09789" }
 rocksdb = "0.25.0"
 rlimit = "0.11.0"
 rand = "0.10.2"
