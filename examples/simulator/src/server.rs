@@ -73,7 +73,7 @@ pub async fn run(
 pub async fn run_on(
     directory: &Path,
     addr: SocketAddr,
-    max_open_files: i32,
+    max_open_files: NonZeroU32,
 ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let app = app(RocksStore::open(
         directory,
