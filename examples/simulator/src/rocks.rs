@@ -1372,6 +1372,18 @@ impl RocksStore {
             &log_head_sentinel(cutoff_exclusive)[..],
         );
         self.db.write(batch).map_err(|e| e.to_string())?;
+        // The log CF takes no memtable writes but these tombstones, so it never flushes on its
+        // own: no compaction reclaims the pruned files, and every ingest checks itself against
+        // every tombstone in the memtable, so ingests slow with both. Each row has its own file,
+        // so drop the files wholly below the cutoff, and flush the tombstone out of the memtable.
+        self.db
+            .delete_file_in_range_cf(
+                self.log_cf(),
+                &sequence_log_key(0)[..],
+                &log_head_sentinel(cutoff_exclusive)[..],
+            )
+            .map_err(|e| e.to_string())?;
+        self.db.flush_cf(self.log_cf()).map_err(|e| e.to_string())?;
         self.frontiers
             .trimmed
             .store(cutoff_exclusive, Ordering::Release);
